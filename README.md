@@ -121,7 +121,7 @@ Preencher os nomes e a contribuição **real** antes de enviar ao professor. Nã
 
 | Integrante | Nome | Contribuição real | Parte sugerida no pitch |
 | --- | --- | --- | --- |
-| 1 | A preencher pela dupla | A preencher pela dupla | Posicionamento, Home e CRM |
-| 2 | A preencher pela dupla | A preencher pela dupla | Criação, campanhas e auditoria |
+| 1 | Antonio Wilker
+| 2 | Isaac Bruno 
 
 Implementação assistida por Codex. Skills aplicadas: frontend-design, ui-ux-pro-max, vercel-react-best-practices, web-design-guidelines e webapp-testing. Os testes Playwright foram adaptados para TypeScript, disponível no projeto; o runtime Python não tinha o pacote instalado.
