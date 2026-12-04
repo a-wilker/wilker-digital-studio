@@ -74,6 +74,7 @@ Entidades se relacionam por IDs: instituição, lead, copy, criativo, campanha, 
 ## Fórmulas e simulações
 
 - Conversão: matriculados / leads da coorte captada no período.
+- Período: dias civis locais, incluindo hoje (7 ou 30), até o instante da consulta. Gráficos e indicadores usam a mesma janela; registros futuros ficam fora.
 - Receita atribuída: uma mensalidade fictícia da instituição por matrícula, não receita real.
 - ROI demonstrativo: (receita atribuída − investimento) / investimento × 100. Não representa lucro líquido.
 - Custo por matrícula: investimento / matrículas.
@@ -87,6 +88,8 @@ Copy varia por formulário e template. O prompt aparece como direção criativa;
 
 ## Armazenamento e limites
 
+Campanhas com leads ou métricas mantêm instituição, canal e tipo de tráfego fixos para preservar a atribuição histórica. Para mudar esses campos, crie outra campanha. Ao mudar o contexto da copy, gere o texto novamente antes de salvar; versões já salvas permanecem intactas.
+
 Chave de dados: `wilker-studio:v1`; sessão demonstrativa: `wilker-session`. A gravação ocorre antes de anunciar sucesso. Dados corrompidos são preservados e o app oferece restauração explícita. Em falha de quota, a alteração não é aplicada. Use uma aba durante a demonstração: não há sincronização entre abas/dispositivos nem colaboração simultânea. Os dados do localhost não são compartilhados com o GitHub Pages.
 
 Formulários de criação não salvos permanecem apenas na tela atual; salve antes de mudar de módulo. Copy e mídia avisam ao fechar/recarregar com resultado não salvo. A aplicação não é um sistema de gestão escolar e não deve receber dados pessoais reais.
@@ -95,18 +98,19 @@ Formulários de criação não salvos permanecem apenas na tela atual; salve ant
 
 O build usa caminhos relativos (`base: './'`) e HashRouter, compatíveis com uma subpasta de repositório. O workflow `.github/workflows/pages.yml` testa, compila e publica somente `dist`; os PDFs e skills do repositório não são incluídos no site.
 
-1. Crie o repositório GitHub desejado e envie este projeto para a branch `main`.
+1. O remoto `origin` está configurado para [a-wilker/wilker-digital-studio](https://github.com/a-wilker/wilker-digital-studio). Após revisar a entrega, envie com `git push -u origin main`.
 2. Em **Settings → Pages → Build and deployment → Source**, selecione **GitHub Actions**.
 3. Execute **Validar e publicar no GitHub Pages** em Actions, ou faça push em `main` após habilitar Pages.
 4. Consulte a URL no resultado do job. Nenhum domínio ou serviço pago é necessário para esta configuração em repositório público.
 
-O repositório remoto e a publicação ainda não foram configurados nesta entrega local. Workflow baseado na [documentação oficial do Vite](https://vite.dev/guide/static-deploy#github-pages) e nas [orientações do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+Verificado em 04/12/2026: repositório público existente, sem branches/commits remotos e com `has_pages: false`. O vínculo local foi configurado e confirmado com `git ls-remote origin`. Nenhum push ou deploy foi executado nesta auditoria. URL prevista após publicar: `https://a-wilker.github.io/wilker-digital-studio/`. A validação local em subpasta passou; a execução real do workflow ainda depende do envio e da habilitação do Pages. Workflow baseado na [documentação oficial do Vite](https://vite.dev/guide/static-deploy#github-pages) e nas [orientações do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Avaliação e apresentação
 
 - [Plano aprovado](PLAN.md)
 - [Contrato para agentes](AGENTS.md)
 - [Matriz das duas rubricas](docs/MATRIZ-AVALIACAO.md)
+- [Auditoria final: requisitos, evidências, correções e pendências](docs/AUDITORIA-FINAL.md)
 - [Roteiro de 9 minutos](docs/ROTEIRO.md)
 - [Registro de validação](docs/VALIDACAO.md)
 - [Evidência visual](docs/evidencias/revisao-visual.png)

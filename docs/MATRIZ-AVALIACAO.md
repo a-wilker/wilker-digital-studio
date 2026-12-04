@@ -2,6 +2,8 @@
 
 Fontes: desafio (10 páginas) e guia (6 páginas) disponíveis nesta pasta. As rubricas totalizam 10 pontos cada e não devem ser somadas.
 
+Atualização em 04/12/2026: consulte a [auditoria final](AUDITORIA-FINAL.md) para a matriz detalhada por requisito/página, status, evidências executadas e pendências de entrega. Esta tabela é o resumo dos pesos, não uma atribuição de nota.
+
 | Critério do guia | Peso | Implementação/evidência | Como verificar |
 | --- | ---: | --- | --- |
 | Home, catálogo e posicionamento | 1,5 | Home educacional, três pacotes, CTA e sessão | Solicitar proposta, entrar e encontrar o lead comercial no CRM |

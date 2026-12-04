@@ -1,5 +1,13 @@
 # Registro de validação
 
+## Auditoria final — 04/12/2026
+
+Comparação integral dos dois PDFs registrada em [AUDITORIA-FINAL.md](AUDITORIA-FINAL.md), com requisitos, páginas, funcionalidade, evidência e status. Reproduzidos antes da correção: janela temporal divergente, reatribuição de resultados ao editar campanha, promessa no título da mídia ignorada, copy desatualizada após mudar contexto e corte de conteúdo longo na prévia 1:1 mobile.
+
+Após as correções: 17 testes de domínio e 11 E2E aprovados; lint, typecheck, build, teste estático em subpasta e YAML do workflow aprovados. Capturas dos seis módulos inspecionadas; montagem em evidencias/auditoria-final.png e exemplo de texto longo em evidencias/midia-texto-longo.png. Identidade, escopo e dependências preservados.
+
+Remoto origin configurado para a-wilker/wilker-digital-studio após confirmar a conta/repositório pela conexão GitHub. API e git ls-remote confirmaram repositório vazio; has_pages=false. Publicação preparada, sem push/deploy nesta etapa. README atualizado com destino e instruções. Autoria real, pitch e envio permanecem pendentes. As entradas abaixo são o histórico das entregas anteriores.
+
 ## Contrato
 PLAN.md e AGENTS.md registram o planejamento aprovado, as duas rubricas, escopo educacional, seis módulos e estratégia de simulações. Etapa documental: não há interface para inspeção visual.
 
