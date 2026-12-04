@@ -12,3 +12,7 @@ Build e lint aprovados. Playwright: 1 teste aprovado (Home, login, sessão, logo
 ## CRM e persistência
 Cinco testes de domínio aprovados, build/typecheck/lint aprovados. E2E confirmou proposta da Home no CRM, edição do funil, persistência após reload e filtros. Corrigida associação dos rótulos dos filtros. Capturas CRM desktop/mobile inspecionadas; tabelas com rolagem própria. CRM carregado sob demanda para separar Recharts da Home.
 
+
+## Copy e mídia
+Build/lint e seis testes de domínio aprovados. E2E de recomendação → copy → mídia, edição, salvamento, vídeo 9:16, reprodução/pausa e persistência aprovado. Capturas de criação desktop/mobile inspecionadas. Ajustada captura para iniciar no topo e evitar deslocamento aparente dos elementos fixos. Geração inteiramente local e identificada.
+
