@@ -51,4 +51,33 @@ test('Copy e mídia mantêm contexto e geram versões',async({page})=>{
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
   await page.reload();await expect(page.getByRole('heading',{name:'Campanha de teste integrada',exact:true}).last()).toBeVisible();
 });
+test('Campanha é bloqueada, corrigida, ativada e invalida ao editar',async({page})=>{
+  await page.goto('/#/login');await page.getByRole('button',{name:'Entrar na demonstração'}).click();
+  await page.goto('/#/app/campanhas');await page.getByLabel('Nome da campanha').fill('Matrículas teste completo');
+  await page.getByLabel('Tipo de tráfego').selectOption('Pago');await page.getByLabel('Orçamento total (R$)').fill('300');
+  await page.getByRole('button',{name:'Salvar campanha',exact:true}).click();
+  const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Matrículas teste completo',exact:true})});
+  await expect(card.getByRole('button',{name:'Ativar',exact:true})).toBeDisabled();
+  await page.getByRole('link',{name:'Auditar esta campanha'}).click();
+  await page.getByRole('checkbox',{name:/Registro meu aceite/}).check();
+  await page.getByRole('button',{name:'Executar auditoria'}).click();
+  await expect(page.getByText('Parecer desfavorável',{exact:true})).toBeVisible();
+  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'test-results/audit-rejected.png',fullPage:true});
+  for(const checkbox of await page.getByRole('checkbox').all())await checkbox.check();
+  await page.getByRole('button',{name:'Executar auditoria'}).click();
+  await expect(page.getByText('Parecer favorável',{exact:true})).toBeVisible();
+  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'test-results/audit-approved.png',fullPage:true});
+  await page.getByRole('link',{name:'Voltar ao gestor'}).click();
+  await card.getByRole('button',{name:'Ativar',exact:true}).click();
+  await expect(card.getByText('Ativa',{exact:true})).toBeVisible();
+  await card.getByRole('button',{name:'Simular resultados'}).click();
+  await expect(card.getByText('3 leads / 1 matrículas')).toBeVisible();
+  await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'test-results/campaigns-desktop.png',fullPage:true});
+  await page.getByLabel('Nome da campanha').fill('Matrículas teste revisado');await page.getByRole('button',{name:'Salvar campanha',exact:true}).click();
+  const revised=page.locator('article').filter({has:page.getByRole('heading',{name:'Matrículas teste revisado',exact:true})});
+  await expect(revised.getByText('Pausada',{exact:true})).toBeVisible();await expect(revised.getByRole('button',{name:'Ativar',exact:true})).toBeDisabled();
+  await page.reload();await expect(revised.getByText('Pausada',{exact:true})).toBeVisible();
+  await page.setViewportSize({width:375,height:900});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'test-results/campaigns-mobile.png',fullPage:true});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
 

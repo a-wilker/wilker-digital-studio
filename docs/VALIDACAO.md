@@ -16,3 +16,7 @@ Cinco testes de domínio aprovados, build/typecheck/lint aprovados. E2E confirmo
 ## Copy e mídia
 Build/lint e seis testes de domínio aprovados. E2E de recomendação → copy → mídia, edição, salvamento, vídeo 9:16, reprodução/pausa e persistência aprovado. Capturas de criação desktop/mobile inspecionadas. Ajustada captura para iniciar no topo e evitar deslocamento aparente dos elementos fixos. Geração inteiramente local e identificada.
 
+
+## Campanhas e auditoria
+Onze testes de domínio aprovados. E2E validou bloqueio inicial, reprovação mesmo com aceite, correção, parecer favorável, ativação, geração de 3 leads/1 matrícula, edição com pausa e persistência. Capturas de pareceres e gestor inspecionadas. Dados iniciais ajustados para que a campanha TikTok use vídeo 9:16. Aceite atual permanece visível após nova revisão.
+
