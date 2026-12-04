@@ -20,3 +20,8 @@ Build/lint e seis testes de domínio aprovados. E2E de recomendação → copy �
 ## Campanhas e auditoria
 Onze testes de domínio aprovados. E2E validou bloqueio inicial, reprovação mesmo com aceite, correção, parecer favorável, ativação, geração de 3 leads/1 matrícula, edição com pausa e persistência. Capturas de pareceres e gestor inspecionadas. Dados iniciais ajustados para que a campanha TikTok use vídeo 9:16. Aceite atual permanece visível após nova revisão.
 
+
+## Revisão final funcional e visual
+13 testes de domínio e 7 testes E2E aprovados; build, TypeScript e lint aprovados. Cinco módulos verificados em 375/768/1024/1440, além da Home. Capturas e montagem docs/evidencias/revisao-visual.png inspecionadas. Testados: caminhos de criação integrados, filtros, persistência, auditoria, estado após edição, menu mobile, rótulos, erros de execução, dados corrompidos e falha de gravação.
+Correções da revisão: associação de labels, foco do atalho de conteúdo, preservação do plano escolhido no CTA, filtros do CRM na URL, validação dos registros locais, reset seguro com recarga, fontes latinas locais e código formatado. Uma tentativa de content-visibility provocou overflow ao redimensionar; foi removida e a suíte completa passou. Não há auditoria automatizada WCAG completa nem teste manual com leitor de tela; não se declara certificação de acessibilidade.
+
