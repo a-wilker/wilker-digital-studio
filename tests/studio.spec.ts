@@ -17,3 +17,16 @@ test('Home, login e navegação responsiva',async({page})=>{
   await expect(page.getByRole('button',{name:'Entrar na demonstração'})).toBeVisible();
   expect(errors).toEqual([]);
 });
+test('Proposta comercial, funil e filtros persistem',async({page})=>{
+  await page.goto('/');await page.getByLabel('Instituição',{exact:true}).fill('Escola de demonstração');
+  await page.getByRole('button',{name:'Solicitar proposta',exact:true}).click();
+  await expect(page.getByText('Proposta registrada no CRM demonstrativo.')).toBeVisible();
+  await page.getByRole('link',{name:'Entrar no Studio'}).click();await page.getByRole('button',{name:'Entrar na demonstração'}).click();
+  await expect(page.getByText('Escola de demonstração',{exact:true})).toBeVisible();
+  await page.getByLabel('Etapa de Pessoa fictícia 01').selectOption('Matriculado');await page.reload();
+  await expect(page.getByLabel('Etapa de Pessoa fictícia 01')).toHaveValue('Matriculado');
+  await page.getByLabel('Instituição',{exact:true}).selectOption('school');
+  await page.screenshot({path:'test-results/crm-desktop.png',fullPage:true});
+  await page.setViewportSize({width:375,height:900});await page.screenshot({path:'test-results/crm-mobile.png',fullPage:true});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
