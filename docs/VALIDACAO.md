@@ -25,3 +25,7 @@ Onze testes de domínio aprovados. E2E validou bloqueio inicial, reprovação me
 13 testes de domínio e 7 testes E2E aprovados; build, TypeScript e lint aprovados. Cinco módulos verificados em 375/768/1024/1440, além da Home. Capturas e montagem docs/evidencias/revisao-visual.png inspecionadas. Testados: caminhos de criação integrados, filtros, persistência, auditoria, estado após edição, menu mobile, rótulos, erros de execução, dados corrompidos e falha de gravação.
 Correções da revisão: associação de labels, foco do atalho de conteúdo, preservação do plano escolhido no CTA, filtros do CRM na URL, validação dos registros locais, reset seguro com recarga, fontes latinas locais e código formatado. Uma tentativa de content-visibility provocou overflow ao redimensionar; foi removida e a suíte completa passou. Não há auditoria automatizada WCAG completa nem teste manual com leitor de tela; não se declara certificação de acessibilidade.
 
+
+## Entrega e GitHub Pages
+Build de produção aprovado e inspecionado visualmente. npm run test:pages aprovou serviço estático em /wilker-digital-studio/, Home, login, cinco módulos, recarga e assets sem 404 ou erros JavaScript. YAML do workflow validado com js-yaml. README, matriz das duas rubricas e roteiro de nove minutos revisados. git diff --check sem erros. Workflow remoto não executado; repositório remoto e Pages ainda não configurados. Nomes/contribuições e ensaio dependem da dupla.
+

@@ -9,7 +9,9 @@
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:pages": "node scripts/check-pages.mjs"
   },
   "dependencies": {
     "@fontsource/sora": "^5.2.0",
