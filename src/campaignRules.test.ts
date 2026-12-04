@@ -9,6 +9,21 @@ import {
   simulate,
   toggleCampaign,
 } from "./campaignRules";
+it("preserva atribuição de resultados ao editar campanhas", () => {
+  const s = seed();
+  const c = s.campaigns[0];
+  for (const change of [{ institutionId: "college" }, { channel: "Google" as const }, { traffic: "Pago" as const }])
+    expect(() => saveCampaign(s, { ...c, ...change })).toThrow("histórico");
+  expect(saveCampaign(s, { ...c, name: "Título revisado" }).campaigns[0].name).toBe("Título revisado");
+  const draft = s.campaigns[5];
+  expect(saveCampaign(s, { ...draft, channel: "Meta" }).campaigns[5].channel).toBe("Meta");
+});
+it("inspeciona promessas também no conteúdo exibido pelo criativo", () => {
+  const s = seed();
+  const c = s.campaigns[0];
+  s.creatives.find((p) => p.id === c.creativeId)!.headline = "Emprego garantido";
+  expect(evaluateCampaign(s, c).join()).toContain("Promessa");
+});
 it("todas as campanhas ativas de demonstração têm configuração e parecer coerentes", () => {
   const s = seed();
   for (const c of s.campaigns.filter((c) => c.status === "Ativa"))

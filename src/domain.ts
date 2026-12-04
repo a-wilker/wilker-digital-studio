@@ -254,8 +254,13 @@ export function selectData(s: State, f: Filter, now = Date.now()) {
       (!f.campaign || c.id === f.campaign),
   );
   const ids = new Set(campaigns.map((c) => c.id));
-  const inPeriod = (d: string) =>
-    new Date(d).getTime() >= now - f.days * 86400000;
+  const start = new Date(now);
+  start.setDate(start.getDate() - (f.days - 1));
+  start.setHours(0, 0, 0, 0);
+  const inPeriod = (d: string) => {
+    const timestamp = new Date(d).getTime();
+    return timestamp >= start.getTime() && timestamp <= now;
+  };
   return {
     campaigns,
     leads: s.leads.filter(

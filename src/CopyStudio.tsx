@@ -33,7 +33,11 @@ export default function CopyStudio() {
   const [saved, setSaved] = useState("");
   useUnsavedChanges(!!form.text && !saved);
   function change(key: keyof Copy, value: string) {
-    setForm((f) => ({ ...f, [key]: value }));
+    setForm((f) => ({
+      ...f,
+      [key]: value,
+      ...(key !== "text" && key !== "title" ? { text: "" } : {}),
+    }));
     setSaved("");
     setMessage("");
   }
@@ -45,7 +49,13 @@ export default function CopyStudio() {
     setSaved("");
     setMessage("");
     await new Promise((r) => setTimeout(r, 350));
-    setForm((f) => ({ ...f, text: generateCopy(f, institution.name) }));
+    setForm((f) => ({
+      ...f,
+      text: generateCopy(
+        f,
+        state.institutions.find((i) => i.id === f.institutionId)!.name,
+      ),
+    }));
     setBusy(false);
     setMessage("Sugestão gerada por regras locais. Revise antes de salvar.");
   }

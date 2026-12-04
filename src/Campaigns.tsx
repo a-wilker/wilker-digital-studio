@@ -6,6 +6,7 @@ import {
   activationIssues,
   connectChannel,
   currentAudit,
+  hasCampaignResults,
   saveCampaign,
   simulate,
   toggleCampaign,
@@ -45,6 +46,7 @@ export default function Campaigns() {
   const [error, setError] = useState("");
   const [filter, setFilter] = useState("");
   const [savedId, setSavedId] = useState(existing?.id || "");
+  const hasResults = hasCampaignResults(state, form.id);
   function update(p: Partial<Campaign>) {
     setForm((f) => ({ ...f, ...p }));
     setSavedId("");
@@ -53,7 +55,10 @@ export default function Campaigns() {
   function perform(action: (s: State) => State, text: string) {
     setError("");
     try {
-      if (commit(action)) setMessage(text);
+      if (commit(action)) {
+        setMessage(text);
+        return true;
+      }
     } catch (e) {
       setError(
         e instanceof Error ? e.message : "Não foi possível concluir a ação.",
@@ -144,19 +149,24 @@ export default function Campaigns() {
             Nova campanha
           </button>
         </div>
+        {hasResults && (
+          <p className="muted">
+            Instituição, canal e tipo de tráfego estão fixos para preservar o
+            histórico de resultados. Crie outra campanha para mudar esses campos.
+          </p>
+        )}
         <form
           onSubmit={(e) => {
             e.preventDefault();
             const exists = state.campaigns.some((c) => c.id === form.id);
-            if (commit((s) => saveCampaign(s, form))) {
-              setSavedId(form.id);
-              setMessage(
+            if (
+              perform(
+                (s) => saveCampaign(s, form),
                 exists
                   ? "Alterações salvas. Uma nova auditoria é necessária."
                   : "Campanha criada. Complete a auditoria para ativar.",
-              );
-              setError("");
-            }
+              )
+            ) setSavedId(form.id);
           }}
         >
           <div className="form-grid">
@@ -171,6 +181,7 @@ export default function Campaigns() {
             <Field label="Instituição">
               <select
                 value={form.institutionId}
+                disabled={hasResults}
                 onChange={(e) => {
                   const copy = state.copies.find(
                     (c) => c.institutionId === e.target.value,
@@ -197,6 +208,7 @@ export default function Campaigns() {
             <Field label="Tipo de tráfego">
               <select
                 value={form.traffic}
+                disabled={hasResults}
                 onChange={(e) =>
                   update({
                     traffic: e.target.value as Campaign["traffic"],
@@ -212,6 +224,7 @@ export default function Campaigns() {
             <Field label="Canal">
               <select
                 value={form.channel}
+                disabled={hasResults}
                 onChange={(e) =>
                   update({ channel: e.target.value as Campaign["channel"] })
                 }

@@ -48,11 +48,12 @@ export default function CRM() {
   const [query, setQuery] = useState("");
   const [message, setMessage] = useState("");
   const filter = { institution, campaign, days };
-  const selected = selectData(state, filter);
-  const t = totals(state, filter);
+  const now = Date.now();
+  const selected = selectData(state, filter, now);
+  const t = totals(state, filter, now);
   const pct = (n: number | null) => (n === null ? "Sem base" : `${number(n)}%`);
   const trend = Array.from({ length: Math.min(days, 30) }, (_, i) => {
-    const d = new Date();
+    const d = new Date(now);
     d.setDate(d.getDate() - (Math.min(days, 30) - 1 - i));
     const key = d.toLocaleDateString("en-CA");
     const leads = selected.leads.filter(

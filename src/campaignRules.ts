@@ -32,11 +32,12 @@ export function evaluateCampaign(s: State, c: Campaign): string[] {
       "Proteção infantojuvenil: neste MVP, redirecione a comunicação educacional para responsáveis.",
     );
   if (
-    copy &&
-    /emprego garantido|renda garantida|100% de aprovação/i.test(copy.text)
+    [copy?.text, copy?.course, copy?.offer, creative?.headline].some((text) =>
+      /emprego garantido|renda garantida|100% de aprovação/i.test(text || ""),
+    )
   )
     issues.push(
-      "Promessa de resultado detectada na copy. Crie uma versão sem garantia de emprego, renda ou aprovação.",
+      "Promessa de resultado detectada na copy ou no criativo. Crie uma versão sem garantia de emprego, renda ou aprovação.",
     );
   if (
     c.channel === "TikTok" &&
@@ -64,8 +65,21 @@ export function activationIssues(s: State, c: Campaign) {
     issues.push("Registre o aceite de responsabilidade na auditoria atual.");
   return issues;
 }
+export function hasCampaignResults(s: State, id: string) {
+  return (
+    s.leads.some((l) => l.campaignId === id) ||
+    s.metrics.some((m) => m.campaignId === id)
+  );
+}
 export function saveCampaign(s: State, c: Campaign): State {
   const old = s.campaigns.find((v) => v.id === c.id);
+  if (
+    old && hasCampaignResults(s, c.id) &&
+    (old.institutionId !== c.institutionId || old.channel !== c.channel || old.traffic !== c.traffic)
+  )
+    throw Error(
+      "Instituição, canal e tipo de tráfego preservam o histórico desta campanha. Crie outra campanha para mudar esses campos.",
+    );
   const saved = {
     ...c,
     budget: c.traffic === "Orgânico" ? 0 : c.budget,

@@ -956,6 +956,7 @@ tr:last-child td {
   font-weight: 400;
 }
 .creative {
+  container-type: inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -974,6 +975,22 @@ tr:last-child td {
 .creative.portrait {
   aspect-ratio: 9/16;
   max-width: 330px;
+}
+.creative.compact-copy .creative-content {
+  margin: 8px 0;
+}
+.creative.compact-copy .creative-content h3 {
+  font-size: clamp(12px, 4.7cqw, 20px);
+  margin: 8px 0;
+}
+.creative.compact-copy .creative-content p {
+  font-size: clamp(10px, 3.6cqw, 14px);
+  line-height: 1.35;
+  margin: 8px 0;
+}
+.creative.compact-copy .creative-content > span,
+.creative.compact-copy .creative-content > strong {
+  font-size: clamp(10px, 3.7cqw, 14px);
 }
 .creative-top {
   font-weight: 600;

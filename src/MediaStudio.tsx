@@ -211,7 +211,7 @@ export default function MediaStudio() {
           {preview ? (
             <>
               <div
-                className={`creative ${preview.ratio === "9:16" ? "portrait" : ""}`}
+                className={`creative ${preview.ratio === "9:16" ? "portrait" : ""} ${Math.max(preview.headline.length, copy.course.length) > 65 || copy.offer.length > 100 ? "compact-copy" : ""}`}
               >
                 <div className="creative-top">{institution.name}</div>
                 <div className="creative-orbit" aria-hidden="true" />
